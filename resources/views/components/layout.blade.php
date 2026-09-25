@@ -11,6 +11,7 @@
     <x-navbar></x-navbar>
     <div>
         {{$slot}}
+<x-footer></x-footer>
     </div>
 </body>
 </html>
