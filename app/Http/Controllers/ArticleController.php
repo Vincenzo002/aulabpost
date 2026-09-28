@@ -20,7 +20,8 @@ class ArticleController extends Controller implements HasMiddleware
      */
     public function index()
     {
-        //
+        $articles=Article::orderBy('created_at','desc')->get();
+        return view('article.index',compact('articles'));
     }
 
     /**
@@ -37,7 +38,7 @@ class ArticleController extends Controller implements HasMiddleware
     public function store(Request $request)
     {
         $request->validate([
-            'title'=> 'required|unique:article|min:5',
+            'title'=> 'required|unique:articles|min:5',
             'subtitle'=>'required|min:5',
             'body'=>'required|min:10',
             'image'=>'required|image',
