@@ -13,13 +13,24 @@
           <a class="nav-link" href="#"></a>
         </li>
         @auth
+        <li class="nav-item">
+        <a class="nav-link" href="{{route('article.create')}}">Inserisci un articolo</a>
+        </li>
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
              Ciao {{Auth::user()->name}}
           </a>
-         
+      </li>
+      <ul>
+        <li>
+      <a href="#" class="dropdown-item" onclick="event.preventDefault(); document.querySelector('#form-logout').submit()";>Logout
 
-        </li> 
+      </a>
+      </li> 
+      <form action="{{route('logout')}}" method="POST" id="form-logout" class="d-none">
+        @csrf
+      </form>
+      </ul>
         @endauth
         @guest
         <li class="nav-item dropdown">
