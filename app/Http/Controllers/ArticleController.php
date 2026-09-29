@@ -98,7 +98,7 @@ class ArticleController extends Controller implements HasMiddleware
 
     public function byUser(User $user){
         $articles = $user->articles()->orderBy('created_at','desc')->get();
-        return view('article.by-users',compact('user','articles'));
+        return view('article.user',compact('user','articles'));
 
     }
 }

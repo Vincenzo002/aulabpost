@@ -24,6 +24,9 @@
              Ciao {{Auth::user()->name}}
           </a>
       </li>
+      <li class="nav-item">
+        <a href="{{}route('careers')}" class="nav-link active" aria-current="page" >Lavora con noi</a>
+      </li>
       <ul>
         <li>
       <a href="#" class="dropdown-item" onclick="event.preventDefault(); document.querySelector('#form-logout').submit()";>Logout
