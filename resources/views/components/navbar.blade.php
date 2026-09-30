@@ -25,7 +25,7 @@
           </a>
       </li>
       <li class="nav-item">
-        <a href="{{}route('careers')}" class="nav-link active" aria-current="page" >Lavora con noi</a>
+        <a href="{{route('careers')}}" class="nav-link active" aria-current="page" >Lavora con noi</a>
       </li>
       <ul>
         <li>
