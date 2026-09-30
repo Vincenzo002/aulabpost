@@ -30,9 +30,16 @@
       <ul>
         <li>
       <a href="#" class="dropdown-item" onclick="event.preventDefault(); document.querySelector('#form-logout').submit()";>Logout
-
+      
       </a>
       </li> 
+      @if(Auth::user()->is_admin)
+      <li><a class="dropdwon-item" href="{{route('admin.dashboard')}}">Dashboard Admin</a></li>
+      @endif
+      @if(Auth::user()->is_revisor)
+      <li><a class="dropdwon-item" href="{{route('revisor.dashboard')}}">Dashboard Revisor</a></li>
+      @endif
+
       <form action="{{route('logout')}}" method="POST" id="form-logout" class="d-none">
         @csrf
       </form>
