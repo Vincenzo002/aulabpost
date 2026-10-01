@@ -5,19 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Laravel\Scout\Searchable;
+
 #[Fillable(['title','subtitle','body','image','user_id','category_id','is_accepted'])]
 class Article extends Model
 {
-    use Searchable;
-    public function toSearchableArray(){
-     return[
-        'id' =>$this->id,
-        'title' =>$this->title,
-        'subtitle'=>$this->subtitle,
-        'body'=>$this->body,
-        'category'=>$this->category,
-     ];
-     }
+      use Searchable;
     
     
     public function user(){
@@ -27,4 +19,21 @@ class Article extends Model
     public function category(){
         return $this->belongsTo(Category::class);
     }
+
+    public function tags(){
+        return $this->belongsToMany(Tag::class);
+    }
+
+  
+    public function toSearchableArray(){
+
+    
+     return[
+        'id' =>$this->id,
+        'title' =>$this->title,
+        'subtitle'=>$this->subtitle,
+        'body'=>$this->body,
+        'category'=>$this->category,
+     ];
+     }
 }

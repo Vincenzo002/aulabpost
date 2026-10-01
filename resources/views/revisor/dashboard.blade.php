@@ -17,7 +17,18 @@
  <div class="container-fluid p-5 bg-secondary-subtle text-center">
     <div class="row justify-content-center">
         <div class="col-12">
-            <h2>Articoli da revisionare</h2>
+            <h2>Articoli pubblicati</h2>
+          <x-articles-table :articles="$unrevisionedArticles"/>
+
+
+        </div>
+    </div>
+ </div>  
+
+ <div class="container-fluid p-5 bg-secondary-subtle text-center">
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <h2>Articoli pubblicati</h2>
           <x-articles-table :articles="$acceptedArticles"/>
 
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Tag;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -27,5 +28,22 @@ public function setWriter(User $user){
    $user->is_writer = true;
    $user->save();
    return redirect(route('admin.dashboard'))->with('message',"Hai reso $user->name redattore");
+}
+public function editTag(Request $request,Tag $tag){
+   $request->validate([
+      'name' => 'required|unique:tags',
+   ]);
+   $tag->update([
+      'name' => strtolower($request->name),
+   ]);
+   return redirect()->back()->with('message','Tag aggiornato correttamente');
+}
+
+public function deleteTag(Tag $tag){
+   foreach($tag->article as $article){
+      $article->tags()->detach($tag);
+   }
+   $tag->delete();
+   return redirect()->back()->with('message','Tag eliminato correttamente');
 }
 }
