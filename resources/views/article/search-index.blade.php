@@ -29,6 +29,13 @@
                 <a href="{{route('article.show',$article)}}" class="btn btn-outline-secondary">Leggi</a>
 
             </div>
+             @if($article->category)
+            <p class="small text-muted">Categoria:
+                <a href="{{route('article.byCategory',$article->category)}}" class="text-muted text-capitalize">{{$article->category->name}}</a>
+            </p>
+            @else
+            <p class="small text-muted">Nessuna categoria</p>
+            @endif
             <p class="small text-muted my-0">
                 @foreach ($article->tags as $tag)
                     #{{$tag->name}}

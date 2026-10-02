@@ -9,7 +9,7 @@
     </tr>
   </thead>
   <tbody>
-    @foreach($roleRequests ad $user)
+    @foreach($roleRequests as $user)
     <tr>
       <th scope="row">{{$user->id}}</th>
       <td>{{$user->name}}</td>
@@ -17,7 +17,7 @@
       <td>
         @switch($role)
         @case('amministratore')
-        <form action="{{route(admin.setAdmin,$user)}}" method="POST">
+        <form action="{{route('admin.setAdmin',$user)}}" method="POST">
           @csrf
           @method('PATCH')
           <button type="submit" class="btn btn-secondary">Attiva {{$role}}</button>
@@ -43,3 +43,4 @@
     @endforeach
   </tbody>
 </table>
+ 
