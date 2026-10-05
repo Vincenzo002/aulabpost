@@ -13,7 +13,8 @@ class AdminController extends Controller
     $adminRequests = User::where('is_admin',NULL)->get();
     $revisorRequests = User::where('is_revisor',NULL)->get();
     $writerRequests = User::where('is_writer',NULL)->get();
-    return view('admin.dashboard',compact('adminRequests','revisorRequests','writerRequests'));
+    $tags = Tag::all();
+    return view('admin.dashboard',compact('adminRequests','revisorRequests','writerRequests','tags'));
  }
 public function setAdmin(User $user){
    $user->is_admin = true;

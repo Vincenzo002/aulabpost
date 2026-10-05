@@ -18,32 +18,43 @@
         </li>
         <li class="nav-item">
 
-        <a href="{{route('article.index')}}" class="nav-link active" aria-current="page">Tutti gli articoli</a></li>
+        <a href="{{route('article.index')}}" class="nav-link active" aria-current="page">Tutti gli articoli</a>
+      </li>
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
              Ciao {{Auth::user()->name}}
           </a>
+          <ul class="dropdown-menu">
+            <li>
+                <a href="#" class="dropdown-item" onclick="event.preventDefault(); document.querySelector('#form-logout').submit()";>Logout</a>
+            </li> 
+            @if(Auth::user()->is_admin)
+            <li><a class="dropdwon-item" href="{{route('admin.dashboard')}}">Dashboard Admin</a></li>
+            @endif
+            @if(Auth::user()->is_revisor)
+            <li><a class="dropdwon-item" href="{{route('revisor.dashboard')}}">Dashboard Revisor</a></li>
+            @endif
+            @if(Auth::user()->is_writer)
+            <li><a class="dropdown-item" href="{{route('writer.dashboard')}}">Dashboard writer</a></li>
+            @endif
+
+
+          </ul>
+
       </li>
       <li class="nav-item">
         <a href="{{route('careers')}}" class="nav-link active" aria-current="page" >Lavora con noi</a>
       </li>
-      <ul>
-        <li>
-      <a href="#" class="dropdown-item" onclick="event.preventDefault(); document.querySelector('#form-logout').submit()";>Logout
+
       
-      </a>
-      </li> 
-      @if(Auth::user()->is_admin)
-      <li><a class="dropdwon-item" href="{{route('admin.dashboard')}}">Dashboard Admin</a></li>
-      @endif
-      @if(Auth::user()->is_revisor)
-      <li><a class="dropdwon-item" href="{{route('revisor.dashboard')}}">Dashboard Revisor</a></li>
-      @endif
+    
+      
+      
 
       <form action="{{route('logout')}}" method="POST" id="form-logout" class="d-none">
         @csrf
       </form>
-      </ul>
+   
         @endauth
         @guest
         <li class="nav-item dropdown">
@@ -54,7 +65,6 @@
             <li><a class="dropdown-item" href="{{route('login')}}">Login</a></li>
             <li><a class="dropdown-item" href="{{route('register')}}">Registrati</a></li>
             <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="#">Something else here</a></li>
           </ul>
         </li>
         <li class="nav-item">
