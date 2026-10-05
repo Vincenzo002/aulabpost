@@ -105,7 +105,7 @@ class ArticleController extends Controller implements HasMiddleware
          'body'=>'required|min:10',
          'image'=>'image',
          'category'=>'required',
-         'tags'=>'required'   
+        'tags'=>'required'   
         ]);
 
         $article->update([
@@ -148,7 +148,7 @@ class ArticleController extends Controller implements HasMiddleware
     public function destroy(Article $article)
     {
         foreach ($article->tags as $tag ) {
-            $article->tags()->detouch($tag);
+            $article->tags()->detach($tag);
 
         }
 

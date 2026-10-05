@@ -10,7 +10,7 @@
     <div class="container my-5">
         <div class="row justify-content-center">
             <div class="col-12 col-md-8">
-                <form  action='{{route('article.update', $article)}}' method="POST" class="card p-5 shadow" enctype="multipart/form-data">
+                <form  action="{{route('article.update', $article)}}" method="POST" class="card p-5 shadow" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
                     <div class="mb-3">
@@ -22,14 +22,14 @@
                     </div>
                      <div class="mb-3">
                         <label for="subtitle" class="form-label">Sottotitolo</label>
-                        <input type="text" name="subtitle" class="form-control" id="subtitle" value="{{$article->subtitle'}}">
+                        <input type="text" name="subtitle" class="form-control" id="subtitle" value="{{$article->subtitle}}">
                         @error('subtitle')
                         <span class="text-danger">{{$message}}</span>
                         @enderror
                     </div>
                      <div class="mb-3">
                         <label>Immagine attuale</label>
-                        <img src="{{Storage::url($article->image)}}" alt="{{$article->title}}" class="w-50 d-flex"
+                        <img src="{{Storage::url($article->image)}}" alt="{{$article->title}}" class="w-50 d-flex">
                     </div>
                     
                      <div class="mb-3">
