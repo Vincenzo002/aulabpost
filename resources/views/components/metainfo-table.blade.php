@@ -33,7 +33,7 @@
                             >
 
                             <button type="submit" class="btn btn-secondary">
-                                Modifica
+                                Aggiorna
                             </button>
                         </form>
                     </td>

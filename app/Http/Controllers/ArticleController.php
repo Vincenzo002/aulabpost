@@ -112,7 +112,8 @@ class ArticleController extends Controller implements HasMiddleware
          'title'=>$request->title,
          'subtitle'=>$request->subtitle,
          'body'=>$request->body,
-         'category_id'=>$request->category,   
+         'category_id'=>$request->category, 
+         'is_accepted'=>NULL 
         ]);
         
 

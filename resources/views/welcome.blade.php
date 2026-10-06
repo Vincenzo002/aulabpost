@@ -32,7 +32,6 @@
          <p class="small text-muted">Categoria:
             <a href="{{route('article.byCategory',$article->category)}}"class="text-capitalize text-muted">{{$article->category->name}}</a>
          </p>
-         <a href="#" class="btn btn-primary">Go somewhere</a>
          </div>
          <div class="card-footer d-flex justify-content-between align-items-center">
             <p>Redatto il {{$article->created_at->format('d/m/Y')}}<br>

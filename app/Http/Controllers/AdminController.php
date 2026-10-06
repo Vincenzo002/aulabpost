@@ -42,7 +42,7 @@ public function editTag(Request $request,Tag $tag){
 }
 
 public function deleteTag(Tag $tag){
-   foreach($tag->article as $article){
+   foreach($tag->articles as $article){
       $article->tags()->detach($tag);
    }
    $tag->delete();

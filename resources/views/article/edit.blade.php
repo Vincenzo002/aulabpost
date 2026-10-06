@@ -53,8 +53,21 @@
                     </div>
                      <div class="mb-3">
                         <label for="body" class="form-label">Corpo del testo</label>
-                        <textarea name="body" class="form-control" id="body" cols="30" rows="7">{{old('body')}}</textarea>
+                        <textarea name="body" class="form-control" id="body" cols="30" rows="7">{{$article->body}}"</textarea>
                         @error('body')
+                        <span class="text-danger">{{$message}}</span>
+                        @enderror
+                     </div>
+                     <div class="mb-3">
+                        <label for="tags" class="form-label">Tags</label>
+                        <span>
+                         @foreach ($article->tags as $tag)
+                        #{{$tag->name}}
+                        @endforeach
+                        </span>
+                        <input type="text" name="tags" class="form-control" id="tags">
+                        <span class="small text-muted fst-italic">Dividi ogni tag con una virgola</span>
+                        @error('tags')
                         <span class="text-danger">{{$message}}</span>
                         @enderror
                      </div>

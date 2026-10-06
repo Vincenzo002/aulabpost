@@ -19,7 +19,9 @@
             @if (is_null($article->is_accepted))
             <a href="{{route('article.show', $article)}}" class="btn btn-secondary">Leggi l'articolo</a>
             @else
-    <button  class="btn btn-secondary" type="submit">Riporta in revisione</button>
+    <a class="btn btn-secondary" href="{{route('article.edit', $article)}}">
+      Riporta in revisione
+    </a>
                 
             @endif
             </td>
